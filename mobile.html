@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0">
+<title>dozr Fleet — Mobile</title>
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogImRvenIgRmxlZXQiLCAic2hvcnRfbmFtZSI6ICJkb3pyIEZsZWV0IiwgImRlc2NyaXB0aW9uIjogIkNvbnN0cnVjdGlvbiBlcXVpcG1lbnQgR1BTIHRlbGVtYXRpY3MgZGFzaGJvYXJkIiwgInN0YXJ0X3VybCI6ICIuIiwgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNGNkY2RjMiLCAidGhlbWVfY29sb3IiOiAiIzE0MTUxOCJ9">
+<meta name="theme-color" content="#141518">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="dozr Fleet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+:root{
+  --bg:#F6F6F3; --surface:#ffffff; --surface2:#F6F6F3; --border:#E8E8E3; --border2:#D8D8D2;
+  --text:#141518; --dim:#5B5F66; --muted:#9A9CA1;
+  --accent:#FFC400; --accent-d:rgba(255,196,0,.14); --accent-g:rgba(255,196,0,.3);
+  --green:#1F9A6D; --green-d:rgba(31,154,109,.09);
+  --red:#D64545; --red-d:rgba(214,69,69,.09);
+  --yellow:#E6AF00; --yellow-d:rgba(230,175,0,.09);
+  --blue:#3D6E96; --purple:#6E6398;
+  --mono:'Space Mono',monospace; --sans:'Hanken Grotesk',sans-serif; --display:'Space Grotesk',sans-serif;
+  --shadow:0 1px 3px rgba(20,21,24,.08),0 1px 2px rgba(20,21,24,.04);
+  --shadow-md:0 8px 24px rgba(20,21,24,.14),0 2px 6px rgba(20,21,24,.06);
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;overflow:hidden}
+button{font-family:inherit}
+
+/* ── APP SHELL ─────────────────────────────────────────────── */
+.app{max-width:520px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);position:relative;box-shadow:0 0 40px rgba(0,0,0,.06)}
+
+/* ── TOP BAR ───────────────────────────────────────────────── */
+.topbar{display:flex;align-items:center;gap:10px;padding:calc(10px + var(--safe-t)) 16px 10px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;z-index:50}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-mark{width:26px;height:26px;border-radius:7px;background:var(--text);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-mark svg{width:16px;height:16px}
+.logo-text{font-family:var(--display);font-size:16px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+.logo-sub{font-family:var(--mono);font-size:8px;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:-2px}
+.topbar-r{margin-left:auto;display:flex;align-items:center;gap:10px}
+.icon-btn{width:44px;height:44px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;position:relative;color:var(--text);cursor:pointer}
+.icon-btn .dot{position:absolute;top:-3px;right:-3px;width:16px;height:16px;border-radius:999px;background:var(--red);color:#fff;font-size:9px;font-family:var(--mono);font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--surface)}
+.vendor-chip{display:flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px 10px 3px 3px;cursor:pointer}
+.vavatar{width:24px;height:24px;border-radius:999px;background:var(--text);color:var(--accent);font-family:var(--mono);font-weight:700;font-size:9px;display:flex;align-items:center;justify-content:center}
+
+/* header shown on detail-style screens (back + title) */
+.subheader{display:none;align-items:center;gap:10px;padding:calc(10px + var(--safe-t)) 14px 10px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;z-index:50}
+.subheader.show{display:flex}
+.back-btn{width:44px;height:44px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;flex-shrink:0}
+.subheader-title{font-family:var(--display);font-weight:700;font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.subheader-title .id{display:block;font-family:var(--mono);font-size:9.5px;color:var(--dim);font-weight:400;letter-spacing:.04em}
+
+/* ── SCREENS ───────────────────────────────────────────────── */
+.pages{flex:1;min-height:0;position:relative;overflow:hidden}
+.page{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;padding-bottom:calc(84px + var(--safe-b))}
+.page.active{display:block}
+.page.no-tabpad{padding-bottom:0}
+
+/* ── BOTTOM TAB NAV ────────────────────────────────────────── */
+.tabbar{position:absolute;left:0;right:0;bottom:0;display:flex;background:var(--surface);border-top:1px solid var(--border);padding:6px 4px calc(6px + var(--safe-b));z-index:60;box-shadow:0 -2px 10px rgba(20,21,24,.05)}
+.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px;min-height:52px;border-radius:10px;color:var(--muted);cursor:pointer;position:relative}
+.tab-btn .ic{font-size:19px;line-height:1}
+.tab-btn .lb{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.tab-btn.active{color:var(--text)}
+.tab-btn.active .ic{filter:none}
+.tab-btn.active .lb{color:var(--text)}
+.tab-badge{position:absolute;top:0px;right:22%;width:15px;height:15px;border-radius:999px;background:var(--red);color:#fff;font-size:8.5px;font-family:var(--mono);font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--surface)}
+
+/* ── SHARED CARD PRIMS ─────────────────────────────────────── */
+.section{padding:14px 16px}
+.section-title{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.section-title .link{color:var(--accent-d);color:var(--text);opacity:.6;font-weight:600;text-transform:none;font-family:var(--sans);font-size:11.5px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
+.hscroll{display:flex;gap:10px;overflow-x:auto;padding:0 16px 4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.hscroll::-webkit-scrollbar{display:none}
+.chip{font-family:var(--mono);font-size:11px;font-weight:600;padding:0 15px;height:40px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--dim);white-space:nowrap;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center}
+.chip.active{background:var(--text);color:var(--accent);border-color:var(--text)}
+
+/* status */
+.dot{width:8px;height:8px;border-radius:999px;display:inline-block;flex-shrink:0}
+.dot-g{background:var(--green)} .dot-y{background:var(--yellow)} .dot-r{background:var(--red)} .dot-x{background:var(--muted)}
+.pill{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.03em;padding:3px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;text-transform:uppercase}
+.pill-g{background:var(--green-d);color:var(--green)}
+.pill-y{background:var(--yellow-d);color:var(--yellow)}
+.pill-r{background:var(--red-d);color:var(--red)}
+.pill-x{background:var(--surface2);color:var(--muted)}
+
+/* freshness / last-updated */
+.freshness{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:9.5px;color:var(--dim)}
+.freshness::before{content:'';width:5px;height:5px;border-radius:999px;background:var(--green);flex-shrink:0}
+.freshness.stale::before{background:var(--yellow)}
+.freshness.offline{color:var(--muted)}
+.freshness.offline::before{background:var(--muted)}
+.freshness.on-dark{color:rgba(255,255,255,.6)}
+.freshness.on-dark::before{background:var(--accent)}
+
+/* sparkline */
+.spark-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--border)}
+.spark-row:last-child{border-bottom:none}
+.spark-row .sk{color:var(--dim);font-size:12.5px}
+.spark-wrap{display:flex;align-items:center;gap:8px}
+.spark-wrap svg{display:block}
+.spark-wrap .sv{font-family:var(--mono);font-weight:600;font-size:12.5px;min-width:38px;text-align:right}
+
+/* ═══════════════ HOME ═══════════════ */
+.greet{padding:16px 16px 4px}
+.greet-h{font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.01em}
+.greet-s{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:3px}
+
+.fleet-hero{margin:14px 16px;padding:18px;background:var(--text);border-radius:18px;color:#fff;position:relative;overflow:hidden}
+.fleet-hero::after{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;background:radial-gradient(circle,rgba(255,196,0,.18),transparent 70%)}
+.fh-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.fh-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.fh-count{font-family:var(--display);font-size:34px;font-weight:700;margin-top:4px}
+.fh-count span{font-size:14px;font-weight:500;color:rgba(255,255,255,.5);margin-left:4px}
+.ring-wrap{width:64px;height:64px;position:relative;flex-shrink:0}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-wrap .rc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;font-weight:700;color:#fff}
+.fh-legend{display:flex;gap:14px;margin-top:16px;position:relative;z-index:1;flex-wrap:wrap}
+.fh-leg-item{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;color:rgba(255,255,255,.85)}
+.fh-leg-item b{color:#fff}
+
+.qa-item{display:flex;flex-direction:column;align-items:center;gap:6px;width:72px;flex-shrink:0}
+.qa-ic{width:48px;height:48px;border-radius:14px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:var(--shadow)}
+.qa-lb{font-family:var(--mono);font-size:9px;font-weight:600;color:var(--dim);text-align:center;letter-spacing:.01em}
+
+.attn-card{min-width:210px;max-width:210px;padding:13px;scroll-snap-align:start;flex-shrink:0}
+.attn-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.attn-name{font-weight:700;font-size:13px}
+.attn-id{font-family:var(--mono);font-size:9px;color:var(--dim)}
+.attn-msg{font-size:11.5px;color:var(--dim);line-height:1.4;margin-top:6px}
+
+.site-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.site-row:last-child{border-bottom:none}
+.site-ic{width:36px;height:36px;border-radius:10px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.site-name{font-weight:600;font-size:13px}
+.site-sub{font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:2px}
+.site-count{margin-left:auto;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--text)}
+
+/* ═══════════════ FLEET LIST ═══════════════ */
+.search-wrap{padding:12px 16px 8px}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:9px 12px}
+.search-box input{border:none;background:none;outline:none;font-size:13px;font-family:var(--sans);flex:1;color:var(--text)}
+.search-box input::placeholder{color:var(--muted)}
+.filter-row{padding:2px 16px 12px;display:flex;gap:8px;overflow-x:auto}
+.filter-row::-webkit-scrollbar{display:none}
+
+.asset-card{display:flex;gap:12px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--border);cursor:pointer}
+.asset-card:active{background:var(--surface2)}
+.asset-avatar{width:44px;height:44px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:15px;color:var(--dim);flex-shrink:0;position:relative}
+.asset-avatar .st-dot{position:absolute;bottom:-2px;right:-2px;width:12px;height:12px;border-radius:999px;border:2px solid var(--surface)}
+.asset-mid{flex:1;min-width:0}
+.asset-name{font-weight:700;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.asset-sub{font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.asset-fuel-row{display:flex;align-items:center;gap:5px;margin-top:6px}
+.fuel-bar-mini{flex:1;height:4px;background:var(--border);border-radius:999px;overflow:hidden;max-width:70px}
+.fuel-bar-mini span{display:block;height:100%;border-radius:999px}
+.asset-fuel-pct{font-family:var(--mono);font-size:9.5px;color:var(--dim);font-weight:700}
+.asset-chev{color:var(--muted);font-size:16px;flex-shrink:0}
+
+/* ═══════════════ DETAIL ═══════════════ */
+.detail-hero{padding:18px 16px;text-align:center;border-bottom:1px solid var(--border);background:var(--surface)}
+.detail-ic{width:64px;height:64px;border-radius:18px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 10px}
+.detail-name{font-family:var(--display);font-weight:700;font-size:18px}
+.detail-site{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:4px}
+
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px}
+.metric-tile{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:11px 8px;text-align:center}
+.metric-val{font-family:var(--display);font-size:17px;font-weight:700}
+.metric-lb{font-family:var(--mono);font-size:8.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;margin-top:3px}
+
+.mini-map{margin:0 16px 14px;height:120px;border-radius:14px;overflow:hidden;position:relative;border:1px solid var(--border);background:var(--surface2)}
+.mini-map iframe{width:100%;height:100%;border:0;pointer-events:none;opacity:.9}
+.mini-map-pin{position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);font-size:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.mini-map-btn{position:absolute;bottom:8px;right:8px;background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:9px 12px;font-family:var(--mono);font-size:9.5px;font-weight:700;box-shadow:var(--shadow);min-height:36px;display:flex;align-items:center}
+
+.acc{border-top:1px solid var(--border)}
+.acc-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer}
+.acc-head-l{display:flex;align-items:center;gap:9px;font-weight:700;font-size:13px}
+.acc-chev{color:var(--muted);font-size:12px;transition:transform .15s}
+.acc.open .acc-chev{transform:rotate(180deg)}
+.acc-body{display:none;padding:0 16px 16px}
+.acc.open .acc-body{display:block}
+.kv-row{display:flex;justify-content:space-between;padding:7px 0;font-size:12.5px;border-bottom:1px dashed var(--border)}
+.kv-row:last-child{border-bottom:none}
+.kv-row .k{color:var(--dim)}
+.kv-row .v{font-family:var(--mono);font-weight:600}
+.maint-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)}
+.maint-item:last-child{border-bottom:none}
+
+.detail-actions{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 16px calc(12px + var(--safe-b));background:var(--surface);border-top:1px solid var(--border)}
+.btn-primary{flex:1;background:var(--accent);color:var(--text);border:none;border-radius:12px;padding:13px;font-weight:700;font-size:13px;cursor:pointer;font-family:var(--sans)}
+.btn-ghost{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:13px;font-weight:700;font-size:13px;color:var(--text);cursor:pointer;font-family:var(--sans)}
+.btn-icon{width:46px;flex-shrink:0}
+
+/* ═══════════════ MAP ═══════════════ */
+.map-page{padding:0 !important}
+.map-full{position:relative;height:100%;overflow:hidden}
+.map-full iframe{width:100%;height:100%;border:0;opacity:.92}
+.map-float-top{position:absolute;top:calc(10px + var(--safe-t));left:12px;right:12px;z-index:10;display:flex;gap:8px}
+.map-search{flex:1;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:0 14px;height:44px;font-family:var(--mono);font-size:11px;color:var(--dim);box-shadow:var(--shadow-md);display:flex;align-items:center;gap:8px;cursor:pointer}
+.map-pin{position:absolute;width:36px;height:36px;border-radius:50% 50% 50% 0;transform:translate(-50%,-100%) rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.3);cursor:pointer;border:2px solid #fff}
+.map-pin span{transform:rotate(45deg);font-size:14px}
+
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(20,21,24,.15);z-index:20;transition:transform .25s cubic-bezier(.2,.8,.3,1);touch-action:none;padding-bottom:var(--safe-b)}
+.sheet-handle{width:56px;height:26px;margin:2px auto 0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sheet-handle::after{content:'';width:36px;height:4px;background:var(--border2);border-radius:999px;display:block}
+.sheet.peek{transform:translateY(calc(100% - 190px))}
+.sheet.expanded{transform:translateY(0)}
+.sheet-scroll{max-height:calc(100vh - 220px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sheet-summary{display:flex;align-items:center;gap:11px;padding:2px 16px 14px}
+.sheet-summary .n{font-weight:700;font-size:14px}
+.sheet-summary .s{font-family:var(--mono);font-size:10px;color:var(--dim)}
+
+/* ═══════════════ ALERTS ═══════════════ */
+.alert-row{display:flex;gap:11px;padding:13px 16px;border-bottom:1px solid var(--border)}
+.alert-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.alert-body{flex:1;min-width:0}
+.alert-title{font-weight:700;font-size:12.5px}
+.alert-msg{font-size:12px;color:var(--dim);margin-top:2px;line-height:1.4}
+.alert-time{font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-top:5px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translate(-50%,20px);background:var(--text);color:#fff;padding:10px 18px;border-radius:999px;font-size:12.5px;font-weight:600;box-shadow:var(--shadow-md);opacity:0;pointer-events:none;transition:.2s;z-index:200;max-width:80%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.empty{text-align:center;padding:40px 20px;color:var(--dim)}
+.empty .e-ic{font-size:34px;margin-bottom:8px}
+
+/* ═══════════════ SEARCH OVERLAY ═══════════════ */
+.search-overlay{position:absolute;inset:0;background:var(--bg);z-index:100;display:none;flex-direction:column}
+.search-overlay.show{display:flex}
+.search-overlay-top{display:flex;align-items:center;gap:8px;padding:calc(10px + var(--safe-t)) 16px 10px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
+.search-overlay-top .search-box{flex:1}
+.search-overlay-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.search-hint{padding:14px 16px;font-family:var(--mono);font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- TOP BAR (home/fleet/alerts) -->
+  <div class="topbar" id="topbar">
+    <div class="logo">
+      <div class="logo-mark"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M12 6c-2 0-3.2 1.3-3.2 3.4V18.5h4.4V11c0-1.1.5-1.7 1.5-1.7H17V6z" fill="#FFC400"/><path d="M14.5 14.5 21.5 18" stroke="#FFC400" stroke-width="3" stroke-linecap="round"/><circle cx="22.5" cy="20.5" r="2.6" fill="#FFC400"/><path d="M6.5 24H18" stroke="#FFC400" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <div><span class="logo-text">dozr</span><span class="logo-sub">Fleet</span></div>
+    </div>
+    <div class="topbar-r">
+      <div class="icon-btn" onclick="openSearch()">🔍</div>
+      <div class="icon-btn" onclick="goTab('alerts')">🔔<span class="dot" id="bell-badge">3</span></div>
+      <div class="vendor-chip" onclick="showToast('Al Hana Equipment · switch vendor')">
+        <div class="vavatar">AH</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBHEADER (detail screen: back + title) -->
+  <div class="subheader" id="subheader">
+    <div class="back-btn" onclick="closeDetail()">‹</div>
+    <div class="subheader-title" id="subheader-title">—<span class="id" id="subheader-id"></span></div>
+    <div class="icon-btn" onclick="showToast('Sharing client tracking link…')">🔗</div>
+  </div>
+
+  <div class="pages">
+
+    <!-- ══════════ HOME ══════════ -->
+    <div class="page active" id="page-home">
+      <div class="greet">
+        <div class="greet-h">Good morning, Ahmed</div>
+        <div class="greet-s" id="today-date">—</div>
+      </div>
+
+      <div class="fleet-hero">
+        <div class="fh-top">
+          <div>
+            <div class="fh-label">Fleet Status</div>
+            <div class="fh-count" id="fh-total">8<span>assets</span></div>
+          </div>
+          <div class="ring-wrap">
+            <svg width="64" height="64" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7"/>
+              <circle id="fh-ring" cx="32" cy="32" r="27" fill="none" stroke="#FFC400" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6"/>
+            </svg>
+            <div class="rc" id="fh-ring-pct">—</div>
+          </div>
+        </div>
+        <div class="fh-legend" id="fh-legend"></div>
+        <div class="freshness on-dark" id="fh-sync" style="margin-top:12px;position:relative;z-index:1">Synced —</div>
+      </div>
+
+      <div class="section" style="padding-bottom:4px">
+        <div class="section-title">Quick Actions</div>
+      </div>
+      <div class="hscroll" style="padding-bottom:14px">
+        <div class="qa-item" onclick="showToast('Add Asset — opens onboarding flow')"><div class="qa-ic">➕</div><div class="qa-lb">Add Asset</div></div>
+        <div class="qa-item" onclick="goTab('map')"><div class="qa-ic">🗺️</div><div class="qa-lb">Live Map</div></div>
+        <div class="qa-item" onclick="goTab('alerts')"><div class="qa-ic">🔔</div><div class="qa-lb">Alerts</div></div>
+        <div class="qa-item" onclick="showToast('Reports — export CSV/PDF')"><div class="qa-ic">📊</div><div class="qa-lb">Reports</div></div>
+        <div class="qa-item" onclick="showToast('Share client tracking link')"><div class="qa-ic">🔗</div><div class="qa-lb">Client Link</div></div>
+      </div>
+
+      <div class="section" style="padding-bottom:4px">
+        <div class="section-title">Needs Attention <span class="link" id="attn-count">—</span></div>
+      </div>
+      <div class="hscroll" id="attn-scroll" style="padding-bottom:16px"></div>
+
+      <div class="section" style="padding-top:0">
+        <div class="section-title">Sites</div>
+        <div class="card" style="padding:0 14px" id="site-list"></div>
+      </div>
+    </div>
+
+    <!-- ══════════ FLEET LIST ══════════ -->
+    <div class="page" id="page-fleet">
+      <div class="search-wrap">
+        <div class="search-box">🔍<input id="fleet-search" placeholder="Search assets, sites, operators…" oninput="renderFleetList()"></div>
+      </div>
+      <div class="filter-row" id="fleet-filters"></div>
+      <div class="card" style="margin:0 16px;overflow:hidden" id="fleet-list"></div>
+      <div style="height:8px"></div>
+    </div>
+
+    <!-- ══════════ ASSET DETAIL ══════════ -->
+    <div class="page no-tabpad" id="page-detail" style="display:none">
+      <div style="display:flex;flex-direction:column;height:100%">
+        <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch" id="detail-scroll">
+          <div class="detail-hero">
+            <div class="detail-ic" id="d-ic">🚜</div>
+            <div class="detail-name" id="d-name">—</div>
+            <div style="margin:8px 0" id="d-pill"></div>
+            <div class="detail-site" id="d-site">—</div>
+            <div class="freshness" id="d-freshness" data-freshness="" style="justify-content:center;margin-top:6px"></div>
+          </div>
+          <div class="metric-grid" id="d-metrics"></div>
+          <div class="mini-map">
+            <iframe id="d-map-iframe" src="" loading="lazy"></iframe>
+            <div class="mini-map-pin">📍</div>
+            <div class="mini-map-btn" onclick="trackOnMap()">Open in Map ›</div>
+          </div>
+
+          <div class="acc open" id="acc-fuel">
+            <div class="acc-head" onclick="toggleAcc('acc-fuel')"><div class="acc-head-l">⛽ Fuel &amp; Consumption</div><div class="acc-chev">▾</div></div>
+            <div class="acc-body" id="d-fuel-body"></div>
+          </div>
+          <div class="acc" id="acc-eng">
+            <div class="acc-head" onclick="toggleAcc('acc-eng')"><div class="acc-head-l">⚙️ Engine &amp; Sensors</div><div class="acc-chev">▾</div></div>
+            <div class="acc-body" id="d-eng-body"></div>
+          </div>
+          <div class="acc" id="acc-maint">
+            <div class="acc-head" onclick="toggleAcc('acc-maint')"><div class="acc-head-l">🔧 Maintenance</div><div class="acc-chev">▾</div></div>
+            <div class="acc-body" id="d-maint-body"></div>
+          </div>
+          <div class="acc" id="acc-op">
+            <div class="acc-head" onclick="toggleAcc('acc-op')"><div class="acc-head-l">👤 Operator</div><div class="acc-chev">▾</div></div>
+            <div class="acc-body" id="d-op-body"></div>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <button class="btn-ghost btn-icon" onclick="showToast('Reporting an issue…')">⚠️</button>
+          <button class="btn-ghost" style="flex:1" onclick="showToast('Client tracking link copied')">Share Link</button>
+          <button class="btn-primary" onclick="trackOnMap()">Track Live</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ MAP ══════════ -->
+    <div class="page map-page" id="page-map" style="display:none">
+      <div class="map-full">
+        <iframe id="map-iframe" src="https://www.openstreetmap.org/export/embed.html?bbox=54.2,24.15,55.85,25.65&layer=mapnik" loading="lazy"></iframe>
+        <div id="map-pins"></div>
+        <div class="map-float-top">
+          <div class="map-search" onclick="openSearch()">🔍 Search or filter fleet…</div>
+          <div class="icon-btn" style="background:var(--surface);box-shadow:var(--shadow-md)" onclick="showToast('Centering on your fleet')">🎯</div>
+        </div>
+        <div class="sheet peek" id="map-sheet">
+          <div class="sheet-handle" id="sheet-handle" onclick="toggleSheet()"></div>
+          <div class="sheet-summary" id="sheet-summary"></div>
+          <div class="sheet-scroll" id="sheet-scroll"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ ALERTS ══════════ -->
+    <div class="page" id="page-alerts" style="display:none">
+      <div class="section" style="padding-bottom:0">
+        <div class="section-title">Today</div>
+      </div>
+      <div class="card" style="margin:0 16px 16px;overflow:hidden" id="alerts-today"></div>
+      <div class="section" style="padding-top:0;padding-bottom:0">
+        <div class="section-title">Earlier</div>
+      </div>
+      <div class="card" style="margin:0 16px 16px;overflow:hidden" id="alerts-earlier"></div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM TAB BAR -->
+  <div class="tabbar" id="tabbar">
+    <div class="tab-btn active" data-tab="home" onclick="goTab('home')"><span class="ic">🏠</span><span class="lb">Home</span></div>
+    <div class="tab-btn" data-tab="fleet" onclick="goTab('fleet')"><span class="ic">🚜</span><span class="lb">Fleet</span></div>
+    <div class="tab-btn" data-tab="map" onclick="goTab('map')"><span class="ic">🗺️</span><span class="lb">Map</span></div>
+    <div class="tab-btn" data-tab="alerts" onclick="goTab('alerts')"><span class="ic">🔔</span><span class="lb">Alerts</span><span class="tab-badge" id="tab-alert-badge">3</span></div>
+  </div>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-overlay-top">
+      <div class="back-btn" onclick="closeSearch()">‹</div>
+      <div class="search-box">🔍<input id="global-search" placeholder="Search assets, sites, operators…" oninput="renderSearchResults()"></div>
+    </div>
+    <div class="search-overlay-body" id="search-results"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+// ── DATA (mirrors ASSETS[] shape from kasper_fleet_final.html / index.html) ──
+const ASSETS = [
+  { id:'KSP-001', name:'CAT 320 Excavator', atype:'Excavator', site:'Al Quoz Industrial Area, Dubai', lat:25.115, lon:55.196,
+    status:'OPERATING', fuel:62, fuelL:279, cap:450, fuelRate:14.2, todayFuel:88, totalFuel:12483,
+    rpm:1450, hours:'4,821', load:73, coolant:'87°C', batt:'26.4V', faults:'None', sats:14,
+    op:'Mohammed Al Rashidi', opInit:'MR', opScore:91, opHours:'6.2h', lastSeenSec:14,
+    fuelHist:[70,68,66,65,63,62,62], coolHist:[81,83,84,85,86,87,87],
+    maint:[{name:'Engine Oil & Filter',due:'4,850h',rem:'29h',st:'warn'},{name:'Hydraulic Filter',done:'4,750h',st:'ok'}] },
+  { id:'KSP-002', name:'JCB 3CX Backhoe', atype:'Backhoe', site:'Al Quoz Industrial Area, Dubai', lat:25.126, lon:55.218,
+    status:'ALERT', fuel:18, fuelL:54, cap:300, fuelRate:12.8, todayFuel:71, totalFuel:8240,
+    rpm:1820, hours:'2,341', load:68, coolant:'89°C', batt:'24.1V', faults:'Low fuel', sats:12,
+    op:'Rashid Khalifa', opInit:'RK', opScore:78, opHours:'5.8h', lastSeenSec:8,
+    fuelHist:[34,29,25,22,20,19,18], coolHist:[85,86,87,88,88,89,89],
+    maint:[{name:'Hydraulic Filter',due:'2,350h',rem:'9h',st:'warn'},{name:'Engine Oil',done:'2,100h',st:'ok'}] },
+  { id:'KSP-003', name:'Komatsu WA320 Loader', atype:'Loader', site:'Jebel Ali Port, Dubai', lat:25.018, lon:55.082,
+    status:'OPERATING', fuel:78, fuelL:312, cap:400, fuelRate:11.4, todayFuel:63, totalFuel:6120,
+    rpm:1650, hours:'1,890', load:61, coolant:'85°C', batt:'25.8V', faults:'None', sats:16,
+    op:'Abdul Aziz Nasser', opInit:'AN', opScore:88, opHours:'7.1h', lastSeenSec:22,
+    fuelHist:[84,82,81,80,79,78,78], coolHist:[80,81,82,83,84,85,85],
+    maint:[{name:'Engine Oil',due:'2,000h',rem:'110h',st:'ok'},{name:'Air Filter',done:'1,700h',st:'ok'}] },
+  { id:'KSP-004', name:'MAN TGX 18.500 Truck', atype:'Truck', site:'Jebel Ali Port, Dubai', lat:25.010, lon:55.100,
+    status:'IDLE', fuel:55, fuelL:385, cap:700, fuelRate:0, todayFuel:42, totalFuel:18900,
+    rpm:0, hours:'87,240km', load:0, coolant:'—', batt:'24.0V', faults:'None', sats:11,
+    op:'Ibrahim Al Mansoori', opInit:'IM', opScore:84, opHours:'4.2h', lastSeenSec:65,
+    fuelHist:[60,59,58,57,56,55,55], coolHist:[null,null,null,null,null,null,null],
+    maint:[{name:'Oil Change',due:'90,000km',rem:'2,760km',st:'warn'},{name:'Brake Check',done:'85,000km',st:'ok'}] },
+  { id:'KSP-005', name:'Liebherr LTM 1060 Crane', atype:'Crane', site:'Dubai Creek Harbour', lat:25.189, lon:55.308,
+    status:'OPERATING', fuel:31, fuelL:186, cap:600, fuelRate:18.2, todayFuel:112, totalFuel:22100,
+    rpm:1380, hours:'3,102', load:55, coolant:'82°C', batt:'27.1V', faults:'None', sats:13,
+    op:'Faisal Al Suwaidi', opInit:'FS', opScore:92, opHours:'7.5h', lastSeenSec:19,
+    fuelHist:[41,38,36,34,33,32,31], coolHist:[77,78,79,80,81,82,82],
+    maint:[{name:'Annual Crane Inspection',due:'Apr 2026',rem:'Schedule',st:'warn'},{name:'Hydraulic Oil',done:'3,000h',st:'ok'}] },
+  { id:'KSP-006', name:'Volvo EC220E Excavator', atype:'Excavator', site:'Dubai Creek Harbour', lat:25.204, lon:55.330,
+    status:'ALERT', fuel:70, fuelL:420, cap:600, fuelRate:16.1, todayFuel:97, totalFuel:31200,
+    rpm:1920, hours:'5,612', load:88, coolant:'106°C ⚠', batt:'25.2V', faults:'SPN:110/FMI:3 — Coolant overtemp', sats:15,
+    op:'Saeed Mohammed', opInit:'SM', opScore:71, opHours:'5.1h', lastSeenSec:6,
+    fuelHist:[75,74,73,72,71,70,70], coolHist:[92,96,99,102,104,106,106],
+    maint:[{name:'Engine Oil & Filter',due:'5,600h',rem:'-12h OVERDUE',st:'due'},{name:'Coolant Check',due:'IMMEDIATE',rem:'FAULT ACTIVE',st:'due'}] },
+  { id:'KSP-007', name:'CAT 950GC Loader', atype:'Loader', site:'Jebel Ali Port, Dubai', lat:25.024, lon:55.088,
+    status:'OFFLINE', fuel:90, fuelL:540, cap:600, fuelRate:0, todayFuel:0, totalFuel:4800,
+    rpm:0, hours:'990', load:0, coolant:'—', batt:'—', faults:'—', sats:0,
+    op:'—', opInit:'??', opScore:null, opHours:'0h', lastSeenSec:15120,
+    fuelHist:[90,90,90,90,90,90,90], coolHist:[null,null,null,null,null,null,null],
+    maint:[{name:'Engine Oil',due:'1,000h',rem:'10h',st:'warn'}] },
+  { id:'KSP-008', name:'XCMG XE215C Excavator', atype:'Excavator', site:'Abu Dhabi KIZAD', lat:24.469, lon:54.516,
+    status:'IDLE', fuel:44, fuelL:176, cap:400, fuelRate:0, todayFuel:28, totalFuel:2100,
+    rpm:0, hours:'712', load:0, coolant:'72°C', batt:'24.8V', faults:'None', sats:14,
+    op:'Tariq Al Zaabi', opInit:'TZ', opScore:80, opHours:'3.8h', lastSeenSec:41,
+    fuelHist:[48,47,46,45,45,44,44], coolHist:[68,69,70,71,71,72,72],
+    maint:[{name:'Engine Oil',due:'750h',rem:'38h',st:'ok'},{name:'Air Filter',done:'500h',st:'ok'}] }
+];
+
+const ALERTS = [
+  { asset:'KSP-006', title:'Coolant overtemp', msg:'Volvo EC220E — DTC SPN:110/FMI:3, coolant 106°C', sev:'r', time:'2 min ago', group:'today' },
+  { asset:'KSP-002', title:'Low fuel', msg:'JCB 3CX Backhoe — 18% remaining, refuel recommended', sev:'r', time:'34 min ago', group:'today' },
+  { asset:'KSP-001', title:'Maintenance due soon', msg:'CAT 320 — Engine oil & filter due in 29h', sev:'y', time:'3h ago', group:'today' },
+  { asset:'KSP-007', title:'Device offline', msg:'CAT 950GC — no signal for 4h 12m at Jebel Ali Port', sev:'x', time:'Yesterday, 18:40', group:'earlier' },
+  { asset:'KSP-005', title:'Annual inspection due', msg:'Liebherr LTM 1060 — crane inspection due Apr 2026', sev:'y', time:'Yesterday, 09:12', group:'earlier' }
+];
+
+const SITES = [
+  { name:'Al Quoz Industrial Area', ic:'🏗️', count:2 },
+  { name:'Jebel Ali Port', ic:'⚓', count:3 },
+  { name:'Dubai Creek Harbour', ic:'🏙️', count:2 },
+  { name:'Abu Dhabi KIZAD', ic:'🏭', count:1 }
+];
+
+const TYPE_ICON = {Excavator:'🚜',Backhoe:'🚧',Loader:'🏗️',Truck:'🚛',Crane:'🏗️'};
+function statusColor(s){ return s==='OFFLINE'?'var(--muted)':s==='ALERT'?'var(--red)':s==='IDLE'?'var(--yellow)':'var(--green)'; }
+function statusDotClass(s){ return s==='OFFLINE'?'dot-x':s==='ALERT'?'dot-r':s==='IDLE'?'dot-y':'dot-g'; }
+function statusPillClass(s){ return s==='OFFLINE'?'pill-x':s==='ALERT'?'pill-r':s==='IDLE'?'pill-y':'pill-g'; }
+function fuelColor(f){ return f<25?'var(--red)':f<45?'var(--yellow)':'var(--green)'; }
+
+// ── FRESHNESS / LAST-UPDATED ────────────────────────────────
+const PAGE_LOAD_TIME = Date.now();
+function elapsedSec(baseSec){ return baseSec + Math.floor((Date.now()-PAGE_LOAD_TIME)/1000); }
+function formatAgo(sec){
+  if(sec<60) return sec+'s ago';
+  if(sec<3600) return Math.floor(sec/60)+'m ago';
+  const h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60);
+  return h+'h '+m+'m ago';
+}
+// Offline = device confirmed not reporting (distinct grey treatment).
+// Stale = still "online" but signal hasn't refreshed in >90s (amber) — different from a hard fault.
+function freshnessClass(a){
+  if(a.status==='OFFLINE') return 'offline';
+  return elapsedSec(a.lastSeenSec) > 90 ? 'stale' : '';
+}
+function freshnessText(a){
+  const sec = elapsedSec(a.lastSeenSec);
+  return a.status==='OFFLINE' ? 'Offline · last seen '+formatAgo(sec) : 'Updated '+formatAgo(sec);
+}
+function updateFreshnessDisplays(){
+  document.querySelectorAll('[data-freshness]').forEach(el => {
+    const a = ASSETS.find(x => x.id === el.dataset.freshness);
+    if(!a) return;
+    el.textContent = freshnessText(a);
+    el.classList.remove('stale','offline');
+    const cls = freshnessClass(a);
+    if(cls) el.classList.add(cls);
+  });
+  const fhSync = document.getElementById('fh-sync');
+  if(fhSync){
+    const live = ASSETS.filter(a => a.status!=='OFFLINE');
+    const minSec = live.length ? Math.min(...live.map(a => elapsedSec(a.lastSeenSec))) : 0;
+    fhSync.textContent = 'Synced ' + formatAgo(minSec);
+  }
+}
+setInterval(updateFreshnessDisplays, 5000);
+
+// ── SPARKLINE ────────────────────────────────────────────────
+function sparklineSVG(hist, color){
+  const vals = (hist||[]).filter(v => v !== null && v !== undefined);
+  if(vals.length < 2) return '<span style="font-family:var(--mono);font-size:9.5px;color:var(--muted)">no trend data</span>';
+  const w=64, h=22, min=Math.min(...vals), max=Math.max(...vals), range=(max-min)||1;
+  const pts = vals.map((v,i) => `${(i/(vals.length-1)*w).toFixed(1)},${(h-((v-min)/range*h)).toFixed(1)}`).join(' ');
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+let currentTab = 'home';
+let selectedAssetId = null;
+let fleetFilter = null;
+let sheetExpanded = false;
+
+// ── TAB NAV ──────────────────────────────────────────────────
+function goTab(t){
+  currentTab = t;
+  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+  document.getElementById('page-'+t).style.display = 'block';
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab===t));
+  document.getElementById('topbar').style.display = 'flex';
+  document.getElementById('subheader').classList.remove('show');
+  document.getElementById('tabbar').style.display = 'flex';
+  if(t==='map') setTimeout(renderMapPins, 30);
+}
+
+function openDetail(id){
+  selectedAssetId = id;
+  const a = ASSETS.find(x => x.id===id);
+  document.getElementById('d-ic').textContent = TYPE_ICON[a.atype] || '🚜';
+  document.getElementById('d-name').textContent = a.name;
+  document.getElementById('d-site').textContent = '📍 ' + a.site;
+  document.getElementById('d-pill').innerHTML = `<span class="pill ${statusPillClass(a.status)}"><span class="dot ${statusDotClass(a.status)}"></span>${a.status}</span> <span style="font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-left:6px">${a.id}</span>`;
+
+  document.getElementById('d-metrics').innerHTML = `
+    <div class="metric-tile"><div class="metric-val" style="color:${fuelColor(a.fuel)}">${a.fuel}%</div><div class="metric-lb">Fuel</div></div>
+    <div class="metric-tile"><div class="metric-val">${a.hours}</div><div class="metric-lb">Hours</div></div>
+    <div class="metric-tile"><div class="metric-val">${a.load}%</div><div class="metric-lb">Load</div></div>
+    <div class="metric-tile"><div class="metric-val">${a.coolant}</div><div class="metric-lb">Coolant</div></div>
+  `;
+
+  document.getElementById('d-fuel-body').innerHTML = `
+    <div class="kv-row"><span class="k">Level</span><span class="v">${a.fuel}% (${a.fuelL} / ${a.cap} L)</span></div>
+    <div class="kv-row"><span class="k">Consumption rate</span><span class="v">${a.fuelRate} L/h</span></div>
+    <div class="kv-row"><span class="k">Used today</span><span class="v">${a.todayFuel} L</span></div>
+    <div class="kv-row"><span class="k">Lifetime total</span><span class="v">${a.totalFuel.toLocaleString()} L</span></div>
+    <div class="spark-row"><span class="sk">7-reading trend</span><div class="spark-wrap">${sparklineSVG(a.fuelHist, 'var(--green)')}<span class="sv">${a.fuel}%</span></div></div>
+  `;
+  document.getElementById('d-eng-body').innerHTML = `
+    <div class="kv-row"><span class="k">Engine hours</span><span class="v">${a.hours}</span></div>
+    <div class="kv-row"><span class="k">RPM</span><span class="v">${a.rpm}</span></div>
+    <div class="kv-row"><span class="k">Load</span><span class="v">${a.load}%</span></div>
+    <div class="kv-row"><span class="k">Coolant temp</span><span class="v" style="${String(a.coolant).includes('⚠')?'color:var(--red)':''}">${a.coolant}</span></div>
+    <div class="spark-row"><span class="sk">Coolant trend</span><div class="spark-wrap">${sparklineSVG(a.coolHist, String(a.coolant).includes('⚠')?'var(--red)':'var(--blue)')}<span class="sv">${a.coolant}</span></div></div>
+    <div class="kv-row"><span class="k">Battery</span><span class="v">${a.batt}</span></div>
+    <div class="kv-row"><span class="k">GPS satellites</span><span class="v">${a.sats}</span></div>
+    <div class="kv-row"><span class="k">Fault codes</span><span class="v" style="${a.faults!=='None'&&a.faults!=='—'?'color:var(--red)':''}">${a.faults}</span></div>
+  `;
+  document.getElementById('d-maint-body').innerHTML = a.maint.map(m => `
+    <div class="maint-item">
+      <div><div style="font-weight:600;font-size:12.5px">${m.name}</div><div style="font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:2px">${m.due ? 'Due '+m.due : 'Done '+m.done}</div></div>
+      <span class="pill ${m.st==='due'?'pill-r':m.st==='warn'?'pill-y':'pill-g'}">${m.rem || (m.st==='ok'?'OK':'')}</span>
+    </div>`).join('');
+  document.getElementById('d-op-body').innerHTML = `
+    <div class="kv-row"><span class="k">Operator</span><span class="v">${a.op}</span></div>
+    <div class="kv-row"><span class="k">Hours today</span><span class="v">${a.opHours}</span></div>
+    <div class="kv-row"><span class="k">Operator score</span><span class="v">${a.opScore ?? '—'}</span></div>
+  `;
+
+  document.getElementById('d-map-iframe').src = `https://www.openstreetmap.org/export/embed.html?bbox=${(a.lon-0.03).toFixed(3)},${(a.lat-0.02).toFixed(3)},${(a.lon+0.03).toFixed(3)},${(a.lat+0.02).toFixed(3)}&layer=mapnik&marker=${a.lat},${a.lon}`;
+
+  const dFresh = document.getElementById('d-freshness');
+  dFresh.dataset.freshness = a.id;
+  updateFreshnessDisplays();
+
+  document.getElementById('subheader-title').innerHTML = `${a.name}<span class="id">${a.id}</span>`;
+  document.getElementById('topbar').style.display = 'none';
+  document.getElementById('subheader').classList.add('show');
+  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+  document.getElementById('page-detail').style.display = 'block';
+  document.getElementById('detail-scroll').scrollTop = 0;
+  document.getElementById('tabbar').style.display = 'none';
+}
+function closeDetail(){ goTab(currentTab==='home'||currentTab==='fleet' ? currentTab : 'fleet'); }
+function toggleAcc(id){ document.getElementById(id).classList.toggle('open'); }
+function trackOnMap(){
+  goTab('map');
+  if(selectedAssetId) focusOnAsset(selectedAssetId);
+}
+
+// ── HOME ─────────────────────────────────────────────────────
+function renderHome(){
+  const opts = {weekday:'long', month:'long', day:'numeric'};
+  document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-GB', opts) + ' · dozr Fleet';
+
+  const counts = {OPERATING:0, IDLE:0, ALERT:0, OFFLINE:0};
+  ASSETS.forEach(a => counts[a.status]++);
+  const total = ASSETS.length;
+  const pctOp = Math.round(counts.OPERATING/total*100);
+  document.getElementById('fh-total').innerHTML = total + '<span>assets</span>';
+  document.getElementById('fh-ring-pct').textContent = pctOp + '%';
+  const circ = 169.6;
+  document.getElementById('fh-ring').setAttribute('stroke-dashoffset', circ - (circ*pctOp/100));
+  document.getElementById('fh-legend').innerHTML = `
+    <div class="fh-leg-item"><span class="dot dot-g"></span>Operating <b>${counts.OPERATING}</b></div>
+    <div class="fh-leg-item"><span class="dot dot-y"></span>Idle <b>${counts.IDLE}</b></div>
+    <div class="fh-leg-item"><span class="dot dot-r"></span>Alert <b>${counts.ALERT}</b></div>
+    <div class="fh-leg-item"><span class="dot dot-x"></span>Offline <b>${counts.OFFLINE}</b></div>
+  `;
+
+  const attn = ASSETS.filter(a => a.status==='ALERT' || a.fuel<25 || (a.maint||[]).some(m=>m.st==='due'||m.st==='warn'));
+  document.getElementById('attn-count').textContent = attn.length + ' asset' + (attn.length===1?'':'s');
+  document.getElementById('attn-scroll').innerHTML = attn.map(a => {
+    const reason = a.status==='ALERT' ? a.faults : a.fuel<25 ? `Low fuel — ${a.fuel}% remaining` : (a.maint.find(m=>m.st==='due'||m.st==='warn')||{}).name + ' due soon';
+    return `<div class="card attn-card" onclick="openDetail('${a.id}')">
+      <div class="attn-top">
+        <div><div class="attn-name">${a.name}</div><div class="attn-id">${a.id}</div></div>
+        <span class="pill ${statusPillClass(a.status)}">${a.status}</span>
+      </div>
+      <div class="attn-msg">⚠️ ${reason}</div>
+    </div>`;
+  }).join('') || `<div class="empty" style="padding:20px 16px"><div class="e-ic">✅</div>All assets healthy</div>`;
+
+  document.getElementById('site-list').innerHTML = SITES.map(s => `
+    <div class="site-row">
+      <div class="site-ic">${s.ic}</div>
+      <div><div class="site-name">${s.name}</div><div class="site-sub">Active site</div></div>
+      <div class="site-count">${s.count}</div>
+    </div>`).join('');
+
+  updateFreshnessDisplays();
+}
+
+// ── FLEET LIST ───────────────────────────────────────────────
+function renderFleetFilters(){
+  const filters = [
+    {k:null,label:'All'},{k:'OPERATING',label:'Operating'},{k:'IDLE',label:'Idle'},{k:'ALERT',label:'Alert'},{k:'OFFLINE',label:'Offline'}
+  ];
+  document.getElementById('fleet-filters').innerHTML = filters.map(f =>
+    `<div class="chip ${fleetFilter===f.k?'active':''}" onclick="setFleetFilter(${f.k?`'${f.k}'`:null})">${f.label}</div>`
+  ).join('');
+}
+function setFleetFilter(k){ fleetFilter = k; renderFleetFilters(); renderFleetList(); }
+function renderFleetList(){
+  const q = (document.getElementById('fleet-search').value || '').toLowerCase();
+  const list = ASSETS.filter(a =>
+    (!fleetFilter || a.status===fleetFilter) &&
+    (q==='' || a.name.toLowerCase().includes(q) || a.id.toLowerCase().includes(q) || a.site.toLowerCase().includes(q) || a.op.toLowerCase().includes(q))
+  );
+  document.getElementById('fleet-list').innerHTML = list.map(a => `
+    <div class="asset-card" onclick="openDetail('${a.id}')">
+      <div class="asset-avatar">${TYPE_ICON[a.atype]||'🚜'}<span class="st-dot ${statusDotClass(a.status)}"></span></div>
+      <div class="asset-mid">
+        <div class="asset-name">${a.name}</div>
+        <div class="asset-sub">${a.id} · ${a.site.split(',')[0]}</div>
+        <div class="asset-fuel-row">
+          <div class="fuel-bar-mini"><span style="width:${a.fuel}%;background:${fuelColor(a.fuel)}"></span></div>
+          <span class="asset-fuel-pct">${a.fuel}%</span>
+          <span class="freshness ${freshnessClass(a)}" data-freshness="${a.id}" style="margin-left:auto"></span>
+        </div>
+      </div>
+      <div class="asset-chev">›</div>
+    </div>`).join('') || `<div class="empty"><div class="e-ic">🔎</div>No assets match</div>`;
+  updateFreshnessDisplays();
+}
+
+// ── MAP ──────────────────────────────────────────────────────
+function renderMapPins(){
+  const wrap = document.getElementById('map-pins');
+  const LAT_MIN=24.15, LAT_MAX=25.65, LON_MIN=54.2, LON_MAX=55.85;
+  const rect = wrap.parentElement.getBoundingClientRect();
+  wrap.innerHTML = ASSETS.map(a => {
+    const x = (a.lon-LON_MIN)/(LON_MAX-LON_MIN)*rect.width;
+    const y = (LAT_MAX-a.lat)/(LAT_MAX-LAT_MIN)*rect.height;
+    return `<div class="map-pin" style="left:${x}px;top:${y}px;background:${statusColor(a.status)}" onclick="focusOnAsset('${a.id}')"><span>${TYPE_ICON[a.atype]?.slice(0,2)||'🚜'}</span></div>`;
+  }).join('');
+  renderSheet(null);
+}
+function focusOnAsset(id){
+  const a = ASSETS.find(x=>x.id===id);
+  document.getElementById('map-iframe').src = `https://www.openstreetmap.org/export/embed.html?bbox=${(a.lon-0.02).toFixed(3)},${(a.lat-0.015).toFixed(3)},${(a.lon+0.02).toFixed(3)},${(a.lat+0.015).toFixed(3)}&layer=mapnik&marker=${a.lat},${a.lon}`;
+  renderSheet(a);
+  document.getElementById('map-sheet').classList.remove('expanded');
+  document.getElementById('map-sheet').classList.add('peek');
+}
+function renderSheet(focused){
+  const list = ASSETS;
+  document.getElementById('sheet-summary').innerHTML = focused ? `
+    <div class="asset-avatar" style="width:38px;height:38px;font-size:16px">${TYPE_ICON[focused.atype]||'🚜'}<span class="st-dot ${statusDotClass(focused.status)}" style="width:10px;height:10px"></span></div>
+    <div style="flex:1"><div class="n">${focused.name}</div><div class="s">${focused.id} · ${focused.site.split(',')[0]}</div></div>
+    <span class="pill ${statusPillClass(focused.status)}">${focused.status}</span>
+  ` : `
+    <div style="flex:1"><div class="n">${list.length} assets on map</div><div class="s">Tap a pin, or drag up to browse the full list</div></div>
+  `;
+  document.getElementById('sheet-scroll').innerHTML = list.map(a => `
+    <div class="asset-card" style="padding:11px 16px" onclick="focusOnAsset('${a.id}')">
+      <div class="asset-avatar" style="width:38px;height:38px;font-size:16px">${TYPE_ICON[a.atype]||'🚜'}<span class="st-dot ${statusDotClass(a.status)}" style="width:10px;height:10px"></span></div>
+      <div class="asset-mid"><div class="asset-name">${a.name}</div><div class="asset-sub">${a.id} · ${a.fuel}% fuel</div></div>
+      <div class="asset-chev">›</div>
+    </div>`).join('');
+}
+function toggleSheet(){
+  sheetExpanded = !sheetExpanded;
+  const el = document.getElementById('map-sheet');
+  el.classList.toggle('expanded', sheetExpanded);
+  el.classList.toggle('peek', !sheetExpanded);
+}
+// basic swipe support on the sheet handle
+(function(){
+  let startY=0, dragging=false;
+  const handle = () => document.getElementById('sheet-handle');
+  document.addEventListener('touchstart', e => {
+    if(e.target.id==='sheet-handle'){ dragging=true; startY=e.touches[0].clientY; }
+  }, {passive:true});
+  document.addEventListener('touchend', e => {
+    if(!dragging) return; dragging=false;
+    const dy = (e.changedTouches[0].clientY - startY);
+    if(dy < -30) { sheetExpanded=true; } else if(dy > 30) { sheetExpanded=false; }
+    const el = document.getElementById('map-sheet');
+    el.classList.toggle('expanded', sheetExpanded);
+    el.classList.toggle('peek', !sheetExpanded);
+  }, {passive:true});
+})();
+
+// ── ALERTS ───────────────────────────────────────────────────
+function sevIcon(s){ return s==='r'?'🔴':s==='y'?'🟡':'⚪'; }
+function sevBg(s){ return s==='r'?'var(--red-d)':s==='y'?'var(--yellow-d)':'var(--surface2)'; }
+function renderAlertsPage(){
+  const today = ALERTS.filter(x=>x.group==='today');
+  const earlier = ALERTS.filter(x=>x.group==='earlier');
+  const row = a => `
+    <div class="alert-row" onclick="openDetail('${a.asset}')">
+      <div class="alert-ic" style="background:${sevBg(a.sev)}">${sevIcon(a.sev)}</div>
+      <div class="alert-body">
+        <div class="alert-title">${a.title} <span style="font-family:var(--mono);font-weight:400;color:var(--dim)">· ${a.asset}</span></div>
+        <div class="alert-msg">${a.msg}</div>
+        <div class="alert-time">${a.time}</div>
+      </div>
+    </div>`;
+  document.getElementById('alerts-today').innerHTML = today.map(row).join('') || `<div class="empty" style="padding:20px"><div class="e-ic">✅</div>Nothing today</div>`;
+  document.getElementById('alerts-earlier').innerHTML = earlier.map(row).join('');
+  document.getElementById('bell-badge').textContent = today.length;
+  document.getElementById('tab-alert-badge').textContent = today.length;
+}
+
+// ── GLOBAL SEARCH ────────────────────────────────────────────
+function openSearch(){
+  document.getElementById('search-overlay').classList.add('show');
+  document.getElementById('global-search').value = '';
+  renderSearchResults();
+  setTimeout(() => document.getElementById('global-search').focus(), 50);
+}
+function closeSearch(){ document.getElementById('search-overlay').classList.remove('show'); }
+function selectSearchResult(id){ closeSearch(); openDetail(id); }
+function renderSearchResults(){
+  const q = (document.getElementById('global-search').value || '').trim().toLowerCase();
+  const out = document.getElementById('search-results');
+  if(q===''){
+    out.innerHTML = `<div class="search-hint">Recent</div><div class="card" style="margin:0 16px 16px;overflow:hidden">${
+      ASSETS.slice(0,4).map(a => `
+      <div class="asset-card" onclick="selectSearchResult('${a.id}')">
+        <div class="asset-avatar">${TYPE_ICON[a.atype]||'🚜'}<span class="st-dot ${statusDotClass(a.status)}"></span></div>
+        <div class="asset-mid"><div class="asset-name">${a.name}</div><div class="asset-sub">${a.id} · ${a.site.split(',')[0]}</div></div>
+        <div class="asset-chev">›</div>
+      </div>`).join('')}</div>`;
+    return;
+  }
+  const assetMatches = ASSETS.filter(a =>
+    a.name.toLowerCase().includes(q) || a.id.toLowerCase().includes(q) ||
+    a.site.toLowerCase().includes(q) || a.op.toLowerCase().includes(q) || a.atype.toLowerCase().includes(q)
+  );
+  const siteMatches = SITES.filter(s => s.name.toLowerCase().includes(q));
+  let html = '';
+  if(assetMatches.length){
+    html += `<div class="search-hint">Assets · ${assetMatches.length}</div><div class="card" style="margin:0 16px 16px;overflow:hidden">${
+      assetMatches.map(a => `
+      <div class="asset-card" onclick="selectSearchResult('${a.id}')">
+        <div class="asset-avatar">${TYPE_ICON[a.atype]||'🚜'}<span class="st-dot ${statusDotClass(a.status)}"></span></div>
+        <div class="asset-mid"><div class="asset-name">${a.name}</div><div class="asset-sub">${a.id} · ${a.op}</div></div>
+        <span class="pill ${statusPillClass(a.status)}">${a.status}</span>
+      </div>`).join('')}</div>`;
+  }
+  if(siteMatches.length){
+    html += `<div class="search-hint">Sites · ${siteMatches.length}</div><div class="card" style="margin:0 16px 16px;overflow:hidden">${
+      siteMatches.map(s => `
+      <div class="site-row" style="padding:13px 16px" onclick="closeSearch();showToast('Filtering fleet by ${s.name}…')">
+        <div class="site-ic">${s.ic}</div>
+        <div><div class="site-name">${s.name}</div><div class="site-sub">${s.count} assets</div></div>
+      </div>`).join('')}</div>`;
+  }
+  out.innerHTML = html || `<div class="empty" style="padding:40px 20px"><div class="e-ic">🔎</div>Nothing matches "${q}"</div>`;
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+// ── INIT ─────────────────────────────────────────────────────
+renderHome();
+renderFleetFilters();
+renderFleetList();
+renderAlertsPage();
+updateFreshnessDisplays();
+window.addEventListener('resize', () => { if(currentTab==='map') renderMapPins(); });
+</script>
+</body>
+</html>
